@@ -4,80 +4,94 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rimu — Shop Like a Billionaire</title>
-  <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f3f4f6; color: #111827; }
+    .top-bar { background: #000; color: #fff; font-size: 11px; text-align: center; padding: 6px; font-weight: 700; letter-spacing: 0.3px; }
+    header { position: sticky; top: 0; z-index: 50; background: #FB7701; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .nav-row { max-width: 1200px; margin: 0 auto; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 4px; background: #fff; color: #FB7701; padding: 4px 10px; border-radius: 12px; text-decoration: none; font-weight: 900; font-size: 20px; }
+    .logo svg { width: 18px; height: 18px; }
+    .search-box { flex: 1; }
+    .search-box input { width: 100%; padding: 8px 14px; border-radius: 999px; border: none; font-size: 14px; outline: none; }
+    .cart-btn { background: #fff; color: #FB7701; border: none; font-weight: 800; padding: 8px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+    .cat-bar { background: #e56b00; overflow-x: auto; white-space: nowrap; }
+    .cat-inner { max-width: 1200px; margin: 0 auto; padding: 7px 12px; display: flex; gap: 18px; }
+    .cat-inner button { background: none; border: none; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    main { max-width: 1200px; margin: 0 auto; padding: 14px 10px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-head h2 { font-size: 18px; font-weight: 800; }
+    .badge-soon { background: #ffedd5; color: #FB7701; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+    .card { background: #fff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .img-wrap { position: relative; aspect-ratio: 1 / 1; background: #f9fafb; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .discount { position: absolute; top: 6px; left: 6px; background: #FB7701; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .info { padding: 8px; }
+    .title { font-size: 12px; color: #1f2937; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px; line-height: 1.3; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; }
+    .price { font-size: 16px; font-weight: 900; color: #FB7701; }
+    .orig { font-size: 11px; color: #9ca3af; text-decoration: line-through; }
+    .meta { display: flex; justify-content: space-between; font-size: 10px; color: #6b7280; margin-top: 4px; }
+    .add-btn { margin: 0 8px 8px; padding: 6px; background: #fff7ed; color: #FB7701; border: 1px solid #FB7701; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .add-btn:active { background: #FB7701; color: #fff; }
+  </style>
 </head>
-<body class="bg-gray-100 font-sans">
+<body>
 
-  <!-- Top Urgency Banner -->
-  <div class="bg-black text-white text-xs text-center py-1.5 font-semibold tracking-wide">
-    🚚 FREE SHIPPING ACROSS IRELAND ON ORDERS OVER €15 • ⚡ RIMU LIGHTNING DEALS
-  </div>
+  <div class="top-bar">🚚 FREE SHIPPING ACROSS IRELAND ON ORDERS OVER €15 • ⚡ RIMU LIGHTNING DEALS</div>
 
-  <!-- Sticky Orange Header -->
-  <header class="sticky top-0 z-50 bg-[#FB7701] text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-3 py-2.5 flex items-center gap-3">
-      <a href="#" class="flex items-center gap-1.5 bg-white text-[#FB7701] px-2.5 py-1 rounded-xl shadow-sm shrink-0">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M13 2L3 14h7v8l11-12h-7l-1-8z"/>
-        </svg>
-        <span class="text-xl font-black tracking-tight lowercase">rimu</span>
+  <header>
+    <div class="nav-row">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7v8l11-12h-7l-1-8z"/></svg>
+        <span>rimu</span>
       </a>
-
-      <div class="flex-1">
-        <input id="searchInput" type="text" placeholder="Search Rimu deals..." 
-          class="w-full px-3.5 py-1.5 rounded-full text-black text-sm focus:outline-none" />
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search Rimu deals..." />
       </div>
-
-      <button class="relative bg-white text-[#FB7701] font-bold px-3 py-1.5 rounded-full text-sm shrink-0 shadow-sm">
-        🛒 <span id="cartCount">0</span>
-      </button>
+      <button class="cart-btn">🛒 <span id="cartCount">0</span></button>
     </div>
-
-    <div class="bg-[#e56b00] text-white text-xs font-semibold">
-      <div class="max-w-7xl mx-auto px-3 py-1.5 flex gap-5 overflow-x-auto whitespace-nowrap">
-        <button onclick="filterCategory('')" class="hover:underline">All Deals</button>
-        <button onclick="filterCategory('Electronics')" class="hover:underline">Electronics</button>
-        <button onclick="filterCategory('Home')" class="hover:underline">Home & Kitchen</button>
-        <button onclick="filterCategory('Fashion')" class="hover:underline">Fashion</button>
-        <button onclick="filterCategory('Gadgets')" class="hover:underline">Smart Gadgets</button>
+    <div class="cat-bar">
+      <div class="cat-inner">
+        <button onclick="filterCategory('')">All Deals</button>
+        <button onclick="filterCategory('Electronics')">Electronics</button>
+        <button onclick="filterCategory('Home')">Home & Kitchen</button>
+        <button onclick="filterCategory('Fashion')">Fashion</button>
+        <button onclick="filterCategory('Gadgets')">Smart Gadgets</button>
       </div>
     </div>
   </header>
 
-  <!-- Dense Product Grid -->
-  <main class="max-w-7xl mx-auto px-2 sm:px-4 py-4">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-lg font-extrabold text-gray-900">⚡ Rimu Lightning Deals</h2>
-      <span class="text-xs font-bold text-[#FB7701] bg-orange-100 px-2 py-1 rounded">Ends Soon</span>
+  <main>
+    <div class="section-head">
+      <h2>⚡ Rimu Lightning Deals</h2>
+      <span class="badge-soon">Ends Soon</span>
     </div>
-
-    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-    </div>
+    <div id="productGrid" class="grid"></div>
   </main>
 
   <script>
-    const SUPABASE_URL = 'https://tdoqbdwtaoaaondpnbxl.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkb3FiZHd0YW9hYW9uZHBuYnhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTE2NTMsImV4cCI6MjExMzI2NzY1M30.qb7SB2tbavEDnETZuN6CQCihO1O_2dp4XSvPoQ5l22g';
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let cart = 0;
 
     async function loadProducts(searchTerm = '', category = '') {
       let query = supabaseClient.from('products').select('*').limit(36);
-      if (searchTerm) {
-        query = query.ilike('title', `%${searchTerm}%`);
-      }
-      if (category) {
-        query = query.eq('category', category);
-      }
+      if (searchTerm) query = query.ilike('title', `%${searchTerm}%`);
+      if (category) query = query.eq('category', category);
 
       const { data, error } = await query;
       const grid = document.getElementById('productGrid');
       grid.innerHTML = '';
 
       if (error || !data) {
-        grid.innerHTML = '<p class="col-span-full text-red-600 text-sm">Check your Supabase URL, Anon Key, and products table policy.</p>';
+        grid.innerHTML = '<p style="grid-column: 1/-1; color: #dc2626; font-size: 13px;">Connected! Next step: add your Supabase URL/Key or push products via Google Colab.</p>';
         return;
       }
 
@@ -87,27 +101,25 @@
           : 0;
 
         grid.innerHTML += `
-          <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between border border-gray-100">
+          <div class="card">
             <div>
-              <div class="relative aspect-square bg-gray-50">
-                <img src="${item.image_url}" alt="${item.title}" class="w-full h-full object-cover" />
-                ${discount > 0 ? `<span class="absolute top-1.5 left-1.5 bg-[#FB7701] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">-${discount}%</span>` : ''}
+              <div class="img-wrap">
+                <img src="${item.image_url}" alt="${item.title}" />
+                ${discount > 0 ? `<span class="discount">-${discount}%</span>` : ''}
               </div>
-              <div class="p-2">
-                <p class="text-xs text-gray-800 line-clamp-2 leading-snug mb-1.5">${item.title}</p>
-                <div class="flex items-baseline gap-1.5">
-                  <span class="text-base font-extrabold text-[#FB7701]">€${Number(item.price).toFixed(2)}</span>
-                  ${item.original_price ? `<span class="text-[11px] text-gray-400 line-through">€${Number(item.original_price).toFixed(2)}</span>` : ''}
+              <div class="info">
+                <p class="title">${item.title}</p>
+                <div class="price-row">
+                  <span class="price">€${Number(item.price).toFixed(2)}</span>
+                  ${item.original_price ? `<span class="orig">€${Number(item.original_price).toFixed(2)}</span>` : ''}
                 </div>
-                <div class="flex items-center justify-between text-[10px] text-gray-500 mt-1">
+                <div class="meta">
                   <span>⭐ ${item.rating || '4.9'}</span>
                   <span>${item.sold_count || 0}+ sold</span>
                 </div>
               </div>
             </div>
-            <button onclick="addToCart()" class="mx-2 mb-2 py-1 bg-orange-50 hover:bg-[#FB7701] text-[#FB7701] hover:text-white border border-[#FB7701] rounded-full text-xs font-bold transition">
-              + Add to Cart
-            </button>
+            <button onclick="addToCart()" class="add-btn">+ Add to Cart</button>
           </div>
         `;
       });
@@ -130,3 +142,4 @@
   </script>
 </body>
 </html>
+
